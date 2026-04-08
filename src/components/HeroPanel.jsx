@@ -1,7 +1,7 @@
 // src/components/HeroPanel.jsx
 import React, { useState } from 'react';
 import { format, parseISO } from 'date-fns';
-import { PenLine, CalendarDays } from 'lucide-react';
+import { CalendarDays } from 'lucide-react';
 import { COLORS, MONTH_IMAGES } from '../data/events';
 import styles from './HeroPanel.module.css';
 

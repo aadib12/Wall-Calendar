@@ -24,9 +24,9 @@ export default function EventModal({ event, onSave, onDelete, onClose }) {
     onSave(form);
   };
 
-  const fmtDate = (iso) => {
-    try { return format(parseISO(iso), 'MMMM do, yyyy'); } catch { return iso; }
-  };
+  // const fmtDate = (iso) => {
+  //   try { return format(parseISO(iso), 'MMMM do, yyyy'); } catch { return iso; }
+  // };
 
   return (
     <div className={styles.overlay} onClick={(e) => e.target === e.currentTarget && onClose()}>
