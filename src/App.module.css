@@ -1,0 +1,39 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-app);
+  overflow: hidden;
+  transition: background 0.3s var(--ease);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  background: var(--bg-app);
+}
+
+.calendarArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  background: var(--bg-cell);
+}
+
+@media (max-width: 900px) {
+  .body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .calendarArea {
+    flex: unset;
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app { height: auto; min-height: 100vh; }
+}

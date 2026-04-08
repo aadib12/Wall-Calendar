@@ -1,0 +1,48 @@
+.weekView { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-cell); }
+
+.weekHeader {
+  display: flex; border-bottom: 1px solid var(--border);
+  background: var(--bg-header); flex-shrink: 0;
+}
+.timeGutter { width: 52px; min-width: 52px; flex-shrink: 0; }
+.dayHeader {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 9px 0 7px; border-left: 1px solid var(--border); gap: 3px;
+}
+.dayName { font-size: 10.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.dayNum {
+  font-size: 15px; font-weight: 400; color: var(--text-secondary);
+  width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+}
+.todayNum { background: var(--today-bg); color: var(--today-text) !important; font-weight: 700; }
+.todayHeader .dayName { color: var(--accent); }
+
+.scrollArea { flex: 1; overflow-y: auto; }
+.timeGrid { display: flex; min-height: calc(24 * 58px); position: relative; }
+
+.timeGutter { width: 52px; min-width: 52px; flex-shrink: 0; border-right: 1px solid var(--border); }
+.hourLabel {
+  height: 58px; display: flex; align-items: flex-start;
+  justify-content: flex-end; padding-right: 8px; padding-top: 3px;
+}
+.hourLabel span { font-size: 10px; color: var(--text-muted); white-space: nowrap; }
+
+.dayCol { flex: 1; border-left: 1px solid var(--border); position: relative; }
+.todayCol { background: color-mix(in srgb, var(--accent) 3%, var(--bg-cell)); }
+.hourCell { height: 58px; border-bottom: 1px solid var(--border); }
+
+.event {
+  position: absolute; left: 3px; right: 3px;
+  background: color-mix(in srgb, var(--event-color) 18%, transparent);
+  border-left: 3px solid var(--event-color);
+  border-radius: 0 4px 4px 0;
+  padding: 3px 5px; overflow: hidden; cursor: pointer; transition: filter 0.15s; z-index: 1;
+}
+.event:hover { filter: brightness(1.25); z-index: 2; }
+.evTitle { display: block; font-size: 11px; font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evTime  { display: block; font-size: 10px; color: var(--event-color); margin-top: 1px; }
+
+@media (max-width: 640px) {
+  .timeGutter { width: 36px; min-width: 36px; }
+  .hourLabel span { font-size: 9px; }
+}

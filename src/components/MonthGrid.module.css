@@ -1,0 +1,39 @@
+.grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-cell);
+  transition: background 0.3s;
+}
+
+/* Weekday header row */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.weekday {
+  padding: 9px 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* Colour Sat/Sun */
+.weekday:first-child { color: var(--sun-color); }
+.weekday:last-child  { color: var(--sat-color); }
+.weekday:not(:first-child):not(:last-child) { color: var(--text-muted); }
+
+/* Cell grid */
+.cells {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  flex: 1;
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+}

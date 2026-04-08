@@ -1,0 +1,257 @@
+/* HeroPanel.module.css */
+
+.panel {
+  width: 290px;
+  min-width: 290px;
+  background: var(--bg-app);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+/* ── The physical calendar card ── */
+.calCard {
+  margin: 16px 14px 0;
+  background: var(--bg-panel);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* Spiral binding */
+.spiralBar {
+  height: 22px;
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6.5px;
+  border-bottom: 1px solid var(--border);
+}
+.hole {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg-app);
+  border: 1.5px solid var(--spiral-color);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+
+/* Hero photo */
+.photoWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/2;
+  overflow: hidden;
+}
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--ease);
+}
+.calCard:hover .photo { transform: scale(1.03); }
+
+/* Blue chevron shapes like the reference image */
+.shapeOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 38%;
+  pointer-events: none;
+}
+.shapeSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Month badge */
+.monthBadge {
+  position: absolute;
+  bottom: 14px;
+  right: 16px;
+  text-align: right;
+  pointer-events: none;
+}
+.badgeYear {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+.badgeMonth {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* Bottom notes section */
+.bottomSection {
+  padding: 10px 14px 14px;
+}
+.notesCol { position: relative; }
+.notesLabel {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.ruledLines {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  pointer-events: none;
+}
+.ruledLine {
+  height: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Textarea overlaid on ruled lines */
+.notesInput {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(7 * 24px);
+  width: 100%;
+  background: transparent;
+  border: none;
+  resize: none;
+  font-size: 12.5px;
+  line-height: 24px;
+  color: var(--text-primary);
+  padding: 0 2px;
+  caret-color: var(--accent);
+}
+.notesInput::placeholder { color: var(--text-muted); font-style: italic; }
+.notesInput:focus { outline: none; }
+
+/* ── Range card ── */
+.rangeCard {
+  margin: 10px 14px 0;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-mid);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  transition: background 0.3s;
+}
+.rangeHeader {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.rangeHeader svg { color: var(--accent); flex-shrink: 0; }
+.rangeEvents { display: flex; flex-direction: column; gap: 5px; }
+.rangeEv { display: flex; align-items: center; gap: 7px; }
+.rangeEvDot {
+  width: 7px; height: 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.rangeEvName {
+  flex: 1;
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rangeEvTime {
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.rangeEmpty {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── Stats ── */
+.stats {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px 16px;
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  margin-left: 14px;
+  margin-right: 14px;
+  gap: 0;
+}
+.stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.statNum {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.statLabel { font-size: 10.5px; color: var(--text-muted); }
+.statDivider { width: 1px; height: 28px; background: var(--border-mid); margin: 0 10px; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .panel {
+    width: 100%;
+    min-width: unset;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .calCard {
+    width: 220px;
+    min-width: 220px;
+    margin: 12px 0 12px 12px;
+    flex-shrink: 0;
+  }
+  .rangeCard {
+    flex: 1;
+    min-width: 180px;
+    margin: 12px 12px 12px 10px;
+    align-self: flex-start;
+  }
+  .stats {
+    width: 100%;
+    border-top: 1px solid var(--border);
+    margin: 0;
+    padding: 10px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .panel { flex-direction: column; }
+  .calCard { width: calc(100% - 24px); margin: 12px 12px 0; }
+  .rangeCard { width: calc(100% - 24px); margin: 10px 12px 0; }
+  .stats { margin: 10px 12px 0; padding: 10px 0; border: none; }
+}
